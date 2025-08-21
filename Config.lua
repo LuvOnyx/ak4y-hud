@@ -1,20 +1,27 @@
 Config = {}
 
+-- QBox Specific Settings
+Config.Framework = "qb-core" -- Framework being used
+Config.Inventory = "ox_inventory" -- Inventory system being used
+
+-- Vehicle Settings
 Config.SpeedType = "KMH" -- KMH or MPH
 Config.NitroKey = "X"
 Config.SeatBeltKey = "B"
-
 Config.SpeedMultiplier = 2.236936
 Config.NitroItem = "nitrous"
 
+-- Fuel System
 Config.UseCustomFuel = false -- If you want to use custom fuel script, set this to true and set the export name below
 Config.CustomFuel = function(vehicle)
     return exports['LegacyFuel']:GetFuel(vehicle)
 end
 
+-- UI Settings
 Config.ServerLogo = 'https://files.catbox.moe/406f5v.png'
 Config.InventoryImagePath = 'nui://ox_inventory/web/images/' 
 
+-- Notification System (QBox Compatible)
 ---@class NotifyType: string | "info" | "success" | "error" | "warning"
 ---@param title string The title of the notification
 ---@param message string The message of the notification
@@ -22,15 +29,21 @@ Config.InventoryImagePath = 'nui://ox_inventory/web/images/'
 ---@param length number The length of the notification
 ---@param icon string The icon of the notification
 Config.Notify = function(title, message, type, length, icon)
-  TriggerEvent("ox_lib:notify", {
-    title = title,
-    description = message,
-    type = type,
-    duration = length,
-    icon = icon
-  })
+  if GetResourceState("ox_lib") == "started" then
+    TriggerEvent("ox_lib:notify", {
+      title = title,
+      description = message,
+      type = type,
+      duration = length,
+      icon = icon
+    })
+  else
+    -- Fallback to QBox notifications
+    TriggerEvent('QBCore:Notify', message, type, length)
+  end
 end
 
+-- Stress System
 Config.StressNotify = true
 Config.MinStressToBlur = 50
 Config.WhitelistedWeaponStress = { -- Weapons that won't stress
@@ -73,13 +86,11 @@ Config.RemoveStress = {
         min = 5,
         max = 10,
         enable = true,
-
     },
     ["on_swim"] = {
         min = 5,
         max = 10,
         enable = true,
-
     },
     ["on_run"] = {
         min = 5,
@@ -88,6 +99,7 @@ Config.RemoveStress = {
     }
 }
 
+-- QBox Specific Translations
 Translations = {
   ["en"] = {
       ["NITRO"] = "Nitro",
@@ -98,5 +110,7 @@ Translations = {
       ["NO_CAR"] = "You are not near a vehicle!",
       ["STRESS"] = "Stress",
       ["YOUR_STRESS"] = "Your stress is %s",
+      ["HUD_TOGGLE"] = "HUD Toggled",
+      ["SETTINGS_SAVED"] = "Settings saved successfully!",
   }, 
 }

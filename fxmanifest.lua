@@ -1,8 +1,9 @@
 fx_version 'cerulean'
-
 game 'gta5'
-author 'almez#0 & ak4y'
-description 'Ak4y Hud | discord.gg/ak4y'
+
+author 'almez#0 & ak4y | Converted for QBox'
+description 'Ak4y Hud - Optimized for QBox FiveM | discord.gg/ak4y'
+version '2.0.0'
 
 client_scripts {
   'client/**',
@@ -16,14 +17,6 @@ server_scripts {
   'server/Utils.lua',
   'server/Nitro.lua',
 }
-
--- ui_page {
---   'web/debug/index.html',
--- }
-
--- files {
---   "web/debug/index.html",
--- }
 
 ui_page {
   "web/build/index.html",
@@ -39,3 +32,8 @@ files {
 }
 
 lua54 'yes'
+
+dependencies {
+  'qb-core',
+  'ox_inventory'
+}

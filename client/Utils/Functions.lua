@@ -1,3 +1,15 @@
+-- Framework Detection and Setup
+Framework = nil
+
+if GetResourceState("es_extended") == "started" then
+  Framework = exports['es_extended']:getSharedObject()
+  Config.Framework = "esx"
+elseif GetResourceState("qb-core") == "started" then
+  Framework = exports["qb-core"]:GetCoreObject()
+  Config.Framework = "qb"
+end
+
+-- QBox Optimized User Info Fetching
 if GetResourceState("es_extended") == "started" then
   Config.FetchUserInfo = function()
     local PlayerData = Framework.GetPlayerData()
@@ -47,15 +59,11 @@ if GetResourceState("es_extended") == "started" then
 elseif GetResourceState("qb-core") == "started" then
   Config.FetchUserInfo = function()
     local PlayerData = Framework.Functions.GetPlayerData()
-    local accounts = PlayerData.accounts
-    local plyJobLabel = PlayerData.job.label
-    for i = 1, #accounts do
-      if accounts[i].name == "money" then
-        money = accounts[i].money
-      elseif accounts[i].name == "bank" then
-        bank = accounts[i].money
-      end
-    end
+    if not PlayerData then return end
+    
+    local money = PlayerData.money and PlayerData.money.cash or 0
+    local bank = PlayerData.money and PlayerData.money.bank or 0
+    local plyJobLabel = PlayerData.job and PlayerData.job.label or "Unemployed"
 
     local plyWeapon = exports.ox_inventory:getCurrentWeapon()
     if plyWeapon == nil then
@@ -92,16 +100,9 @@ elseif GetResourceState("qb-core") == "started" then
   end
 end
 
-Framework = nil
-
-if GetResourceState("es_extended") == "started" then
-  Framework = exports['es_extended']:getSharedObject()
-elseif GetResourceState("qb-core") == "started" then
-  Framework = exports["qb-core"]:GetCoreObject()
-end
-
 local firstLoad = false
 
+-- QBox Optimized Server Callback Function
 function triggerServerCallback(...)
   if GetResourceState("es_extended") == "started" then
     Framework.TriggerServerCallback(...)
@@ -110,6 +111,7 @@ function triggerServerCallback(...)
   end
 end
 
+-- QBox Optimized Player Data Function
 function getPlayerData()
   if GetResourceState("es_extended") == "started" then
     return Framework.GetPlayerData()
@@ -118,6 +120,7 @@ function getPlayerData()
   end
 end
 
+-- Seatbelt Ragdoll Function
 function ragdollP()
   if not SeatBelt then
     playerPed = PlayerPedId()
@@ -129,6 +132,7 @@ function ragdollP()
   end
 end
 
+-- Weapon Stress Whitelist Check
 function IsWhitelistedWeaponStress(weapon)
   if weapon then
     for _, v in pairs(Config.WhitelistedWeaponStress) do
@@ -140,8 +144,30 @@ function IsWhitelistedWeaponStress(weapon)
   return false
 end
 
+-- Utility Functions
 function table_size(tbl)
   local count = 0
   for _ in pairs(tbl) do count = count + 1 end
   return count
+end
+
+-- QBox Specific Helper Functions
+function GetQBoxPlayerData()
+  if Config.Framework == "qb" then
+    return Framework.Functions.GetPlayerData()
+  end
+  return nil
+end
+
+function GetQBoxMoney()
+  if Config.Framework == "qb" then
+    local PlayerData = GetQBoxPlayerData()
+    if PlayerData and PlayerData.money then
+      return {
+        cash = PlayerData.money.cash or 0,
+        bank = PlayerData.money.bank or 0
+      }
+    end
+  end
+  return { cash = 0, bank = 0 }
 end
