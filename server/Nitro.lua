@@ -2,27 +2,27 @@ local nitros = {}
 
 if GetResourceState("es_extended") == "started" then
   Framework.RegisterUsableItem(Config.NitroItem, function(src)
-    TriggerClientEvent('ak4y-hud:setupNitro', src)
+    TriggerClientEvent('realwrld-hud:setupNitro', src)
   end)
 
-  Framework.RegisterServerCallback("ak4y-hud:getVehicleNitro", function(src, cb, plate)
+  Framework.RegisterServerCallback("realwrld-hud:getVehicleNitro", function(src, cb, plate)
     cb(nitros[plate])
   end)
 else
   Framework.Functions.CreateUseableItem(Config.NitroItem, function(src)
-    TriggerClientEvent('ak4y-hud:setupNitro', src)
+    TriggerClientEvent('realwrld-hud:setupNitro', src)
   end)
 
-  Framework.Functions.CreateCallback("ak4y-hud:getVehicleNitro", function(src, cb, plate)
+  Framework.Functions.CreateCallback("realwrld-hud:getVehicleNitro", function(src, cb, plate)
     cb(nitros[plate])
   end)
 end
 
-RegisterServerEvent('ak4y-hud:setVehicleNitro', function(plate, count)
+RegisterServerEvent('realwrld-hud:setVehicleNitro', function(plate, count)
   nitros[plate] = count
 end)
 
-RegisterServerEvent('ak4y-hud:removeNitroItem', function()
+RegisterServerEvent('realwrld-hud:removeNitroItem', function()
   local src = source
 
   if GetResourceState("es_extended") == "started" then

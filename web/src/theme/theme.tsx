@@ -14,7 +14,7 @@ const theme = extendTheme({
     Skeleton,
   },
   config: {
-    cssVarPrefix: 'ak4y',
+    cssVarPrefix: 'realwrld',
     initialColorMode: 'light',
     useSystemColorMode: false,
   },

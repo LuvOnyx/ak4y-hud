@@ -16,7 +16,7 @@ CreateThread(function()
       if not isDriver then
         isDriver = GetPedInVehicleSeat(vehicle, -1) == ped
 
-        triggerServerCallback("ak4y-hud:getVehicleNitro", function(nitro)
+        triggerServerCallback("realwrld-hud:getVehicleNitro", function(nitro)
           vehicleNitro = nitro or 0
         end, GetVehicleNumberPlateText(vehicle))
       end
@@ -27,7 +27,7 @@ CreateThread(function()
     else
       if lastVehicle then
         if DoesEntityExist(lastVehicle) then
-          TriggerServerEvent("ak4y-hud:setVehicleNitro", GetVehicleNumberPlateText(lastVehicle),
+          TriggerServerEvent("realwrld-hud:setVehicleNitro", GetVehicleNumberPlateText(lastVehicle),
             vehicleNitro)
         end
 
@@ -190,7 +190,7 @@ end)
 
 RegisterKeyMapping('+togglenitro', 'Toggle Nitro', 'keyboard', Config.NitroKey)
 
-RegisterNetEvent('ak4y-hud:setupNitro', function()
+RegisterNetEvent('realwrld-hud:setupNitro', function()
   local playerCoords = GetEntityCoords(ped)
   local inDirection = GetOffsetFromEntityInWorldCoords(ped, 0.0, 5.0, 0.0)
   local rayHandle = StartShapeTestRay(playerCoords, inDirection, 10, ped, 0)
@@ -202,11 +202,11 @@ RegisterNetEvent('ak4y-hud:setupNitro', function()
       "fas fa-car", "red")
   else
     if veh and DoesEntityExist(veh) and IsPedOnFoot(ped) then
-      TriggerServerEvent('ak4y-hud:removeNitroItem')
+      TriggerServerEvent('realwrld-hud:removeNitroItem')
       TaskStartScenarioInPlace(ped, 'PROP_HUMAN_BUM_BIN', 0, true)
       Wait(5000)
       ClearPedTasks(ped)
-      TriggerServerEvent('ak4y-hud:setVehicleNitro', GetVehicleNumberPlateText(veh), 100)
+      TriggerServerEvent('realwrld-hud:setVehicleNitro', GetVehicleNumberPlateText(veh), 100)
 
       Config.Notify(Translations[Config.Locale]["NITRO"], Translations[Config.Locale]["FILLED_UP_NITRO"], "success", 5000,
         "fas fa-car", "green")

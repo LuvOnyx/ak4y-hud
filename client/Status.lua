@@ -49,7 +49,7 @@ CreateThread(function()
       armor = armor,
       food = hunger,
       water = thirst,
-      stress = exports["ak4y-hud"]:GetStress(),
+      stress = exports["realwrld-hud"]:GetStress(),
       stamina = stamina
     })
 
