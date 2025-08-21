@@ -5,29 +5,17 @@ CreateThread(function()
   hunger = 0
   thirst = 0
    
-  if GetResourceState("es_extended") == "started" then
-    local PlayerData = getPlayerData()
-    while PlayerData.accounts == nil do
-      Wait(100)
-      PlayerData = getPlayerData()
+  -- QBox Framework Integration
+  CreateThread(function()
+    while true do
+      local PlayerData = getPlayerData()
+      if PlayerData then
+        hunger = PlayerData.metadata["hunger"] or 0
+        thirst = PlayerData.metadata["thirst"] or 0
+      end
+      Wait(2000)
     end
-    AddEventHandler("esx_status:onTick", function(data)
-      for i = 1, #data do
-        if data[i].name == "hunger" then hunger = math.floor(data[i].percent) end
-        if data[i].name == "thirst" then thirst = math.floor(data[i].percent) end
-      end
-    end)
-  elseif GetResourceState("qb-core") == "started" then
-    local PlayerData = getPlayerData()
-    CreateThread(function()
-      while true do
-        hunger = PlayerData.metadata["hunger"]
-        thirst = PlayerData.metadata["thirst"]
-  
-        Wait(2000)
-      end
-    end)
-  end
+  end)
 
   Wait(500)
   loadMap()

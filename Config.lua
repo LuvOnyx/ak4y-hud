@@ -1,11 +1,14 @@
 Config = {}
 
+Config.Locale = "en" -- Language locale for translations
 Config.SpeedType = "KMH" -- KMH or MPH
 Config.NitroKey = "X"
 Config.SeatBeltKey = "B"
 
 Config.SpeedMultiplier = 2.236936
 Config.NitroItem = "nitrous"
+Config.NitroForce = 25.0 -- Nitro boost multiplier
+Config.RemoveNitroOnMilliseconds = 1 -- Nitro consumption rate
 
 Config.UseCustomFuel = false -- If you want to use custom fuel script, set this to true and set the export name below
 Config.CustomFuel = function(vehicle)
@@ -22,13 +25,7 @@ Config.InventoryImagePath = 'nui://ox_inventory/web/images/'
 ---@param length number The length of the notification
 ---@param icon string The icon of the notification
 Config.Notify = function(title, message, type, length, icon)
-  TriggerEvent("ox_lib:notify", {
-    title = title,
-    description = message,
-    type = type,
-    duration = length,
-    icon = icon
-  })
+  exports.qbx_core:Notify(message, type, length)
 end
 
 Config.StressNotify = true
