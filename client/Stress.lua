@@ -207,7 +207,7 @@ CreateThread(function()
   end
 end)
 
-RegisterNetEvent("ak4y-hud:stress:add", function(val)
+RegisterNetEvent("realwrld-hud:stress:add", function(val)
   stress = stress + val
   if stress > 100 then
     stress = 100
@@ -218,7 +218,7 @@ RegisterNetEvent("ak4y-hud:stress:add", function(val)
   })
 end)
 
-RegisterNetEvent("ak4y-hud:stress:decrease", function(val)
+RegisterNetEvent("realwrld-hud:stress:decrease", function(val)
   stress = stress - val
   if stress < 0 then
     stress = 0

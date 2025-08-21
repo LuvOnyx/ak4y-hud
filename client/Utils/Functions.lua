@@ -44,7 +44,7 @@ if GetResourceState("es_extended") == "started" then
       time = hour .. ":" .. minute,
     })
   end
-elseif GetResourceState("qb-core") == "started" then
+elseif GetResourceState("qb-core") == "started" or GetResourceState("qbx_core") == "started" then
   Config.FetchUserInfo = function()
     local PlayerData = Framework.Functions.GetPlayerData()
     local accounts = PlayerData.accounts
@@ -98,6 +98,8 @@ if GetResourceState("es_extended") == "started" then
   Framework = exports['es_extended']:getSharedObject()
 elseif GetResourceState("qb-core") == "started" then
   Framework = exports["qb-core"]:GetCoreObject()
+elseif GetResourceState("qbx_core") == "started" then
+  Framework = exports["qbx_core"]:GetCoreObject()
 end
 
 local firstLoad = false
@@ -114,6 +116,8 @@ function getPlayerData()
   if GetResourceState("es_extended") == "started" then
     return Framework.GetPlayerData()
   elseif GetResourceState("qb-core") == "started" then
+    return Framework.Functions.GetPlayerData()
+  elseif GetResourceState("qbx_core") == "started" then
     return Framework.Functions.GetPlayerData()
   end
 end

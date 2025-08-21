@@ -17,7 +17,7 @@ CreateThread(function()
         if data[i].name == "thirst" then thirst = math.floor(data[i].percent) end
       end
     end)
-  elseif GetResourceState("qb-core") == "started" then
+  elseif GetResourceState("qb-core") == "started" or GetResourceState("qbx_core") == "started" then
     local PlayerData = getPlayerData()
     CreateThread(function()
       while true do
@@ -49,7 +49,7 @@ CreateThread(function()
       armor = armor,
       food = hunger,
       water = thirst,
-      stress = exports["ak4y-hud"]:GetStress(),
+      stress = exports["realwrld-hud"]:GetStress(),
       stamina = stamina
     })
 

@@ -23,7 +23,7 @@ export async function fetchNui<T = unknown>(
 
   const resourceName = (window as any).GetParentResourceName
     ? (window as any).GetParentResourceName()
-    : "ak4y-hud";
+    : "realwrld-hud";
 
   const resp = await fetch(`https://${resourceName}/${eventName}`, options);
 

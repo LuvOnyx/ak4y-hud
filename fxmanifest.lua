@@ -1,8 +1,8 @@
 fx_version 'cerulean'
 
 game 'gta5'
-author 'almez#0 & ak4y'
-description 'Ak4y Hud | discord.gg/ak4y'
+author 'Real Wrld'
+description 'Real Wrld HUD'
 
 client_scripts {
   'client/**',
