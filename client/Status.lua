@@ -5,6 +5,7 @@ CreateThread(function()
   hunger = 0
   thirst = 0
    
+  -- Framework-specific status handling
   if GetResourceState("es_extended") == "started" then
     local PlayerData = getPlayerData()
     while PlayerData.accounts == nil do
@@ -18,12 +19,14 @@ CreateThread(function()
       end
     end)
   elseif GetResourceState("qb-core") == "started" then
-    local PlayerData = getPlayerData()
+    -- QBox optimized status handling
     CreateThread(function()
       while true do
-        hunger = PlayerData.metadata["hunger"]
-        thirst = PlayerData.metadata["thirst"]
-  
+        local PlayerData = getPlayerData()
+        if PlayerData and PlayerData.metadata then
+          hunger = PlayerData.metadata["hunger"] or 0
+          thirst = PlayerData.metadata["thirst"] or 0
+        end
         Wait(2000)
       end
     end)
@@ -33,6 +36,7 @@ CreateThread(function()
   loadMap()
   Wait(500)
 
+  -- Main status update loop
   while true do
     local PlayerData = getPlayerData()
     local health = GetEntityHealth(ped)
@@ -44,6 +48,7 @@ CreateThread(function()
     local stamina = 100 - GetPlayerSprintStaminaRemaining(PlayerId())
     -- make it int for the frontend
     stamina = math.floor(stamina)
+    
     SendReactMessage("updateStatus", {
       health = health,
       armor = armor,
@@ -68,6 +73,7 @@ function SendReactMessage(action, data)
   })
 end
 
+-- NUI Callbacks
 RegisterNuiCallback('disableFocus', function(data, cb)
   SetNuiFocus(false, false)
   cb('ok')
@@ -78,7 +84,7 @@ RegisterNuiCallback('toggleMinimap', function(data, cb)
   cb('ok')
 end)
 
-
+-- QBox Optimized Controls
 local controlsOn = false
 Citizen.CreateThread(function ()
   while true do 
@@ -102,6 +108,7 @@ RegisterNuiCallback('escapePressed', function (data, cb)
   cb('ok')
 end)
 
+-- Vehicle state tracking
 local vehicleDoors = {
   [0] = false,
   [1] = false,
@@ -118,6 +125,7 @@ local neons = {
   [3] = false,
 }
 
+-- QBox Optimized Menu Info Update
 function UpdateMenuInfo()
   local hour = GetClockHours()
   local minute = GetClockMinutes()

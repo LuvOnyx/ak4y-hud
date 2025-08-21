@@ -1,0 +1,33 @@
+Ak4y HUD - QBox FiveM Edition
+Version: 2.0.0
+Framework: QBox FiveM
+Last Updated: 2024
+
+Changelog:
+- v2.0.0: Complete QBox FiveM conversion
+  * Optimized for QBox framework
+  * Enhanced error handling
+  * Improved money integration
+  * Better metadata support
+  * QBox-specific helper functions
+  * Updated documentation
+  * Installation automation
+  * Configuration examples
+
+Features:
+- Vehicle HUD with speed, fuel, RPM, gear
+- Nitro system with installation and activation
+- Player status (health, armor, hunger, thirst, stress, stamina)
+- Interactive UI with drag and drop
+- Stress management system
+- QBox money and job integration
+- ox_inventory compatibility
+- Multi-language support
+
+Dependencies:
+- qb-core
+- ox_inventory
+- ox_lib (optional)
+
+Author: almez#0 & ak4y
+QBox Conversion: Optimized for QBox FiveM
