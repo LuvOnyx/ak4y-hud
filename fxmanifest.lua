@@ -2,13 +2,18 @@ fx_version 'cerulean'
 
 game 'gta5'
 author 'almez#0 & ak4y'
-description 'Ak4y Hud | discord.gg/ak4y'
+description 'Ak4y Hud | discord.gg/ak4y - QBox Compatible'
+
+dependencies {
+    'qbx_core'
+}
 
 client_scripts {
   'client/**',
 }
 
 shared_scripts {
+  '@ox_lib/init.lua',
   'Config.lua',
 }
 
